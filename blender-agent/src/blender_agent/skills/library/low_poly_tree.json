@@ -1,0 +1,25 @@
+{
+  "name": "Low-Poly Tree",
+  "description": "Creates a stylized low-poly tree with cylindrical trunk and cone canopy",
+  "author": "BlenderAgent Community",
+  "version": "1.0.0",
+  "tags": ["low-poly", "nature", "tree", "vegetation"],
+  "parameters": {
+    "height": {"type": "float", "default": 3.0, "description": "Total tree height"},
+    "trunk_radius": {"type": "float", "default": 0.15, "description": "Trunk radius"},
+    "canopy_radius": {"type": "float", "default": 1.0, "description": "Canopy base radius"},
+    "canopy_segments": {"type": "int", "default": 6, "description": "Canopy polygon count (lower = more stylized)"},
+    "location_x": {"type": "float", "default": 0, "description": "X position"},
+    "location_y": {"type": "float", "default": 0, "description": "Y position"}
+  },
+  "steps": [
+    {
+      "type": "code",
+      "code": "import bpy\n\n# Trunk\nbpy.ops.mesh.primitive_cylinder_add(radius={{trunk_radius}}, depth={{height}}*0.6, location=({{location_x}}, {{location_y}}, {{height}}*0.3))\ntrunk = bpy.context.active_object\ntrunk.name = 'Tree_Trunk'\nmat_trunk = bpy.data.materials.new('TrunkMat')\nmat_trunk.use_nodes = True\nmat_trunk.node_tree.nodes['Principled BSDF'].inputs['Base Color'].default_value = (0.35, 0.2, 0.1, 1.0)\ntrunk.data.materials.append(mat_trunk)"
+    },
+    {
+      "type": "code",
+      "code": "import bpy\n\n# Canopy\nbpy.ops.mesh.primitive_cone_add(radius1={{canopy_radius}}, depth={{height}}*0.5, vertices={{canopy_segments}}, location=({{location_x}}, {{location_y}}, {{height}}*0.75))\ncanopy = bpy.context.active_object\ncanopy.name = 'Tree_Canopy'\nmat_leaves = bpy.data.materials.new('LeavesMat')\nmat_leaves.use_nodes = True\nmat_leaves.node_tree.nodes['Principled BSDF'].inputs['Base Color'].default_value = (0.15, 0.45, 0.1, 1.0)\ncanopy.data.materials.append(mat_leaves)"
+    }
+  ]
+}

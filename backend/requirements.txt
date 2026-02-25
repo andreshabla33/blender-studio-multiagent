@@ -1,0 +1,14 @@
+fastapi>=0.115.0
+uvicorn[standard]>=0.34.0
+websockets>=14.0
+pydantic>=2.10.0
+pydantic-settings>=2.7.0
+python-dotenv>=1.0.0
+httpx>=0.23.0
+litellm>=1.55.0
+supabase>=2.10.0
+Pillow>=10.0.0
+
+# blender-agent MCP server — se instala como dependencia local
+# pip install -e ../blender-agent
+# Esto da acceso a: blender_agent.mcp.server, blender_agent.blender.tcp_client, etc.

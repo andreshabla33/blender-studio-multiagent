@@ -1,0 +1,15 @@
+[manifest]
+schema_version = "1.0.0"
+
+id = "blenderagent_mcp"
+name = "BlenderAgent MCP"
+version = "0.1.0"
+tagline = "TCP server for AI-powered 3D modeling via Model Context Protocol"
+maintainer = "BlenderAgent Team"
+type = "add-on"
+
+blender_version_min = "4.2.0"
+
+[manifest.permissions]
+files = "Import/export 3D assets and render images"
+network = "TCP server for external AI agent communication"
